@@ -18,39 +18,29 @@
   </a>
 
   <!-- Header dan Navigasi -->
-  <header class="site-header">
-    <div class="header-inner">
+<div class="header-inner">
+  <a class="brand" href="index.html">nai_zell.id</a>
 
-      <a class="brand" href="index.html">
-        nai_zell.id
-      </a>
+  <button
+    id="navToggle"
+    class="nav-toggle"
+    type="button"
+    aria-label="Buka menu navigasi"
+    aria-expanded="false"
+    aria-controls="navMenu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
 
-      <nav aria-label="Navigasi utama">
-
-        <a href="index.html">
-          Beranda
-        </a>
-
-        <a aria-current="page" href="tentang.html">
-          Tentang Kami
-        </a>
-
-        <a href="produk.html">
-          Produk
-        </a>
-
-        <a href="galeri.html">
-          Galeri
-        </a>
-
-        <a href="kontak.html">
-          Kontak
-        </a>
-
-      </nav>
-
-    </div>
-  </header>
+  <nav id="navMenu" aria-label="Navigasi utama">
+    <a href="index.html">Beranda</a>
+    <a href="tentang.html" aria-current="page">Tentang Kami</a>
+    <a href="produk.html">Produk</a>
+    <a href="galeri.html">Galeri</a>
+    <a href="kontak.html">Kontak</a>
+  </nav>
+</div>
 
   <main id="konten">
 
@@ -80,6 +70,9 @@
 
         <img
           src="assets/images/buket-utama.jpg"
+          width="640"
+          height="360"
+          loading="lazy"
           alt="Buket bunga pink dengan hiasan kupu-kupu dan tulisan Happy Birthday">
 
       </div>

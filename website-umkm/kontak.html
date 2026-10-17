@@ -11,21 +11,29 @@
   <body class="contact-page">
     <a class="skip-link" href="#konten">Lewati ke konten utama</a>
 
-    <header class="site-header">
-      <div class="header-inner">
-        <div>
-          <a class="brand" href="index.html">nai_zell.id</a>
-        </div>
+<div class="header-inner">
+  <a class="brand" href="index.html">nai_zell.id</a>
 
-        <nav aria-label="Navigasi utama">
-          <a href="index.html">Beranda</a>
-          <a href="tentang.html">Tentang Kami</a>
-          <a href="produk.html">Produk</a>
-          <a href="galeri.html">Galeri</a>
-          <a href="kontak.html" aria-current="page">Kontak</a>
-        </nav>
-      </div>
-    </header>
+  <button
+    id="navToggle"
+    class="nav-toggle"
+    type="button"
+    aria-label="Buka menu navigasi"
+    aria-expanded="false"
+    aria-controls="navMenu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav id="navMenu" aria-label="Navigasi utama">
+    <a href="index.html">Beranda</a>
+    <a href="tentang.html">Tentang Kami</a>
+    <a href="produk.html">Produk</a>
+    <a href="galeri.html">Galeri</a>
+    <a href="kontak.html" aria-current="page">Kontak</a>
+  </nav>
+</div>
 
     <main id="konten" class="page">
       <h1>Hubungi Kami</h1>
@@ -141,5 +149,6 @@
     <footer class="site-footer">
       <p>&copy; 2026 nai_zell.id. </p>
     </footer>
+    <script src="js/script.js"></script>
   </body>
 </html>

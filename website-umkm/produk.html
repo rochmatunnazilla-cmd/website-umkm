@@ -18,39 +18,29 @@
   </a>
 
   <!-- Header dan Navigasi -->
-  <header class="site-header">
-    <div class="header-inner">
+<div class="header-inner">
+  <a class="brand" href="index.html">nai_zell.id</a>
 
-      <a class="brand" href="index.html">
-        nai_zell.id
-      </a>
+  <button
+    id="navToggle"
+    class="nav-toggle"
+    type="button"
+    aria-label="Buka menu navigasi"
+    aria-expanded="false"
+    aria-controls="navMenu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
 
-      <nav class="nav" aria-label="Navigasi utama">
-
-        <a href="index.html">
-          Beranda
-        </a>
-
-        <a href="tentang.html">
-          Tentang Kami
-        </a>
-
-        <a aria-current="page" href="produk.html">
-          Produk
-        </a>
-
-        <a href="galeri.html">
-          Galeri
-        </a>
-
-        <a href="kontak.html">
-          Kontak
-        </a>
-
-      </nav>
-
-    </div>
-  </header>
+  <nav id="navMenu" aria-label="Navigasi utama">
+    <a href="index.html">Beranda</a>
+    <a href="tentang.html">Tentang Kami</a>
+    <a href="produk.html" aria-current="page">Produk</a>
+    <a href="galeri.html">Galeri</a>
+    <a href="kontak.html">Kontak</a>
+  </nav>
+</div>
 
   <!-- Konten Utama -->
   <main id="konten">
@@ -293,7 +283,7 @@
 
   </div>
 </section>
-    <!-- Tabel Harga -->
+  <!-- Tabel Harga -->
     <section aria-labelledby="harga-title">
 
       <p class="about-label">
@@ -304,18 +294,22 @@
         Harga Produk
       </h2>
 
-      <div class="table-wrapper">
+      <div
+        class="table-scroll"
+        role="region"
+        aria-labelledby="daftar-harga-caption"
+        tabindex="0"
+      >
 
         <table>
 
-          <caption>
+          <caption id="daftar-harga-caption">
             Daftar harga produk nai_zell.id
           </caption>
 
           <thead>
 
             <tr>
-
               <th scope="col">
                 No.
               </th>
@@ -331,7 +325,6 @@
               <th scope="col">
                 Harga
               </th>
-
             </tr>
 
           </thead>

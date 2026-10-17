@@ -184,9 +184,11 @@ h2 {
 }
 
 .hero-image {
+  display: block;
   width: 100%;
-  height: 280px;
-  object-fit: cover;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
   margin: 0;
   border-radius: var(--radius-medium);
   border: 5px solid white;
@@ -514,10 +516,11 @@ Kontak Singkat */
 }
 
 #kontak-singkat article {
-  display: inline-block;
+  display: inline-flex;
+  flex-direction: column;
   vertical-align: top;
   width: 30%;
-  min-height: 190px;
+  min-height: 200px;
   margin: 10px 1%;
   padding: 25px;
   background: var(--color-light-pink);
@@ -526,14 +529,16 @@ Kontak Singkat */
 }
 
 #kontak-singkat article h3 {
-  margin-top: 0;
+  margin-top: 0 0 12px;
   margin-bottom: 15px;
   color: var(--color-primary);
-  font-size: 20px;
+  font-size: 19px;
 }
 
 #kontak-singkat article p {
-  margin-bottom: 18px;
+  margin: 0 0 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 #kontak-singkat a {
@@ -692,7 +697,9 @@ Grid Produk */
 Tabel Informasi Produk */
 .table-wrapper {
   width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 table {
@@ -1138,4 +1145,819 @@ fieldset {
   background: white;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-small);
+}
+
+/*  RESPONSIVE MOBILE-FIRST*/
+/* Mencegah elemen melebar keluar layar */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+/* Header dan navigasi */
+
+.site-header {
+  width: 100%;
+}
+
+.header-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 16px 20px;
+}
+
+.brand {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+nav {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px 16px;
+  width: 100%;
+}
+
+nav a {
+  margin-left: 0;
+  padding: 5px 0;
+}
+
+/* Hero beranda */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  width: 100%;
+  min-height: 0;
+  padding: 24px 20px;
+}
+
+.hero-content {
+  width: 100%;
+  min-width: 0;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 7vw, 44px);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.hero p {
+  overflow-wrap: anywhere;
+}
+
+.hero-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 320px;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Etalase beranda */
+
+.etalase-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.etalase-item {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.etalase-item img {
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Daftar produk */
+.product-list,
+.product-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  width: 100%;
+}
+
+.product-card {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.product-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Produk Baru */
+.produk-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  width: 100%;
+}
+
+.produk-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border, #f2d8e4);
+  border-radius: var(--radius-large, 20px);
+  background: #fff;
+}
+
+.produk-card img {
+  display: block;
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.produk-card figcaption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1;
+  padding: 20px;
+}
+
+.produk-label {
+  color: var(--color-primary, #9b6bb0);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.produk-card figcaption strong {
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.produk-harga {
+  margin-top: auto;
+  color: var(--color-primary, #9b6bb0);
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Informasi dan tentang kami */
+
+section[aria-labelledby="informasi-title"] article {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 20px;
+}
+
+.about-hero {
+  padding: 30px 20px;
+}
+
+.about-hero h1 {
+  font-size: clamp(28px, 6vw, 42px);
+  line-height: 1.2;
+}
+
+.about-story {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.about-photo,
+.about-text {
+  float: none;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.about-photo img {
+  width: 100%;
+  height: auto;
+  max-height: 330px;
+  object-fit: cover;
+}
+
+/* Kartu keunggulan */
+
+.value-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.value-card {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+/* Hero halaman dan kategori */
+
+.page-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+  padding: 24px 20px;
+}
+
+.page-hero > img {
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  object-fit: contain;
+}
+
+.category-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.category-card {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+/* Galeri */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+
+.gallery-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  padding: 20px;
+}
+
+.gallery-hero-text {
+  min-width: 0;
+  padding: 0;
+}
+
+.gallery-hero-image {
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Judul bagian dan proses */
+
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.process-section {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 24px;
+}
+
+.process-intro {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.process-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+}
+
+/* Audio */
+
+.audio-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.audio-section audio {
+  grid-column: 1;
+  grid-row: auto;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Tabel agar bisa digeser di HP */
+
+.table-wrapper,
+.table-scroll {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-wrapper table,
+.table-scroll table {
+  min-width: 640px;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* Halaman kontak */
+
+.contact-page main {
+  width: 100%;
+  max-width: 100%;
+  padding: 20px 0;
+}
+
+.contact-page #contactForm {
+  width: 100%;
+  max-width: 100%;
+  padding: 20px;
+}
+
+.contact-page input,
+.contact-page select,
+.contact-page textarea,
+.contact-page button {
+  max-width: 100%;
+}
+
+.contact-page input,
+.contact-page select,
+.contact-page textarea {
+  width: 100%;
+}
+
+/* Tablet - mulai 672px */
+
+@media (min-width: 42rem) {
+  .header-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  nav {
+    width: auto;
+    justify-content: flex-end;
+    gap: 8px 14px;
+  }
+
+  nav a {
+    margin-left: 0;
+  }
+
+  .etalase-list,
+  .product-list,
+  .product-grid,
+  .value-list,
+  .category-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-story {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .about-photo,
+  .about-text {
+    float: none;
+    width: 100%;
+    margin: 0;
+  }
+
+  .process-section {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .process-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Tablet besar dan laptop kecil - mulai 768px */
+
+@media (min-width: 48rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    align-items: center;
+    gap: 28px;
+    padding: 32px;
+  }
+
+  .hero-image {
+    width: 100%;
+    max-height: 360px;
+    object-fit: contain;
+  }
+
+  .page-hero {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .page-hero > img {
+    width: 42%;
+    max-width: 420px;
+  }
+
+  .gallery-hero {
+    grid-template-columns: minmax(0, 1fr) 40%;
+    align-items: center;
+    padding: 24px;
+  }
+
+  .gallery-hero-text {
+    padding: 12px 0;
+  }
+
+  .gallery-hero-image {
+    height: 220px;
+  }
+
+  .about-story {
+    display: block;
+    overflow: auto;
+  }
+
+  .about-photo {
+    float: left;
+    width: 42%;
+    margin-right: 6%;
+  }
+
+  .about-text {
+    float: left;
+    width: 52%;
+  }
+
+  .about-photo img {
+    height: 300px;
+  }
+
+  .process-section {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .process-intro {
+    flex: 0 0 29%;
+  }
+
+  .process-list {
+    flex: 1;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .audio-section {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  }
+
+  .audio-section audio {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+
+  .contact-page #contactForm {
+    padding: 24px;
+  }
+}
+
+/* Laptop dan desktop - mulai 960px */
+
+@media (min-width: 60rem) {
+  .header-inner {
+    padding: 18px 24px;
+  }
+
+  .hero {
+    padding: 40px;
+  }
+
+  .etalase-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .value-list,
+  .gallery-grid,
+  .category-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* HP kecil - maksimal 360px */
+
+@media (max-width: 360px) {
+  .header-inner {
+    padding: 14px;
+  }
+
+  .hero,
+  .page-hero,
+  .gallery-hero {
+    padding: 18px 14px;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .process-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-page #contactForm {
+    padding: 14px;
+  }
+}
+
+/* Navigasi hamburger di HP */
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 8px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  border-radius: 3px;
+  background: currentColor;
+}
+
+/* Menu navigasi HP */
+
+@media (max-width: 671px) {
+  .header-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .header-inner nav {
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    gap: 12px;
+    padding: 12px 0;
+  }
+
+  .header-inner nav.is-open {
+    display: flex;
+  }
+
+  .header-inner nav a {
+    width: 100%;
+    margin: 0;
+    padding: 8px 0;
+  }
+}
+
+/* Navigasi laptop dan desktop */
+
+@media (min-width: 42rem) {
+  .nav-toggle {
+    display: none;
+  }
+
+  .header-inner nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    width: auto;
+  }
+}
+
+/* Kontak singkat */
+
+#kontak-singkat {
+  width: 100%;
+  max-width: 1100px;
+  margin: 50px auto;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+#kontak-singkat > p:not(.contact-label) {
+  max-width: 600px;
+  margin: 0 auto 24px;
+  line-height: 1.7;
+}
+
+#kontak-singkat > article {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: top;
+  width: calc(33.333% - 18px);
+  min-width: 0;
+  margin: 12px 6px;
+  padding: 24px 20px;
+  text-align: left;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-large);
+  background: var(--color-pink);
+}
+
+#kontak-singkat > article h3 {
+  margin-top: 0;
+  line-height: 1.4;
+}
+
+#kontak-singkat > article p {
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+#kontak-singkat > article a {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Kontak singkat di tablet */
+
+@media (min-width: 601px) and (max-width: 900px) {
+  #kontak-singkat {
+    padding: 32px 20px;
+  }
+
+  #kontak-singkat > article {
+    width: calc(50% - 18px);
+    padding: 22px 18px;
+  }
+}
+
+/* Kontak singkat di HP */
+
+@media (max-width: 600px) {
+  #kontak-singkat {
+    width: 100%;
+    margin: 32px auto;
+    padding: 28px 18px;
+  }
+
+  #kontak-singkat > h2 {
+    font-size: clamp(24px, 7vw, 32px);
+    line-height: 1.3;
+  }
+
+  #kontak-singkat > p:not(.contact-label) {
+    width: 100%;
+    margin: 0 auto 22px;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  #kontak-singkat > article {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 12px 0;
+    padding: 22px;
+    text-align: left;
+  }
+
+  #kontak-singkat > article h3 {
+    margin-bottom: 10px;
+    font-size: 18px;
+  }
+
+  #kontak-singkat > article p,
+  #kontak-singkat > article a {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+}
+
+/* Responsif Produk Baru */
+@media (min-width: 672px) {
+  .produk-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .produk-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+/* Perbaikan kartu Tentang Kami di laptop */
+@media (min-width: 960px) {
+  .value-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .value-card {
+    min-width: 0;
+  }
+}
+/* Membatasi lebar halaman Kontak */
+.contact-page main {
+  width: 100%;
+  max-width: 1100px;
+  margin-inline: auto;
+  padding: 32px 24px;
+}
+
+.contact-page #contactForm {
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
 }

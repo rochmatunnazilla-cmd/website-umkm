@@ -8,6 +8,7 @@
   <title>Produk - nai_zell.id</title>
 
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
 </head>
 
 <body>
@@ -153,136 +154,56 @@
     </section>
 
     <!-- Kategori Produk -->
-    <section aria-labelledby="kategori-title">
+<section class="section kategori-section">
+  <h2>Kategori Produk</h2>
 
-      <p class="about-label">
-        KATEGORI
-      </p>
-
-      <h2 id="kategori-title">
-        Kategori Produk
-      </h2>
-
-      <div class="product-list">
-
-        <article class="product-card">
-
-          <h3>
-            Buket Hadiah
-          </h3>
-
-          <p>
-            Pilihan buket seperti buket uang, buket boneka,
-            dan buket snack yang cocok untuk diberikan sebagai hadiah.
-          </p>
-
-        </article>
-
-        <article class="product-card">
-
-          <h3>
-            Buket Bunga
-          </h3>
-
-          <p>
-            Buket bunga artificial dan bunga satin dengan
-            tampilan yang cantik untuk berbagai acara.
-          </p>
-
-        </article>
-
-        <article class="product-card">
-
-          <h3>
-            Buket Custom
-          </h3>
-
-          <p>
-            Buket yang dapat dibuat sesuai tema, warna,
-            dan keinginan pelanggan.
-          </p>
-
-        </article>
-
-        <article class="product-card">
-
-          <h3>
-            Hampers
-          </h3>
-
-          <p>
-            Pilihan hadiah yang dapat disusun dan disesuaikan
-            untuk berbagai kebutuhan.
-          </p>
-
-        </article>
-
-      </div>
-
-    </section>
-
-    <!-- Produk Pilihan -->
-    <section aria-labelledby="produk-pilihan-title">
-  <h2 id="produk-pilihan-title">Produk Pilihan</h2>
-
-  <div class="product-grid">
-
-    <article class="product-card">
-      <span class="product-badge">Terlaris</span>
-
-      <h3>Buket Uang</h3>
-
+  <div class="kategori-list">
+    <div class="kategori-item">
+      <h3>Buket Hadiah</h3>
       <p>
-        Buket uang yang cocok diberikan sebagai hadiah untuk ulang tahun,
-        wisuda, dan berbagai momen spesial.
+        Pilihan buket manis untuk wisuda, ulang tahun, dan hadiah
+        spesial bagi orang tersayang.
       </p>
+    </div>
 
-      <p class="price">Rp75.000</p>
-
-      <div class="card-actions">
-        <a class="button" href="kontak.html">Beli</a>
-        <a href="#harga-title">Detail</a>
-      </div>
-    </article>
-
-    <article class="product-card">
-      <span class="product-badge">Favorit</span>
-
-      <h3>Buket Boneka</h3>
-
+    <div class="kategori-item">
+      <h3>Buket Bunga</h3>
       <p>
-        Buket boneka dengan tampilan manis yang cocok sebagai hadiah
-        untuk orang tersayang.
+        Buket bunga cantik untuk mengungkapkan kasih sayang
+        di berbagai momen istimewa.
       </p>
+    </div>
 
-      <p class="price">Rp85.000</p>
-
-      <div class="card-actions">
-        <a class="button" href="kontak.html">Beli</a>
-        <a href="#harga-title">Detail</a>
-      </div>
-    </article>
-
-    <article class="product-card">
-      <span class="product-badge">Spesial</span>
-
-      <h3>Hampers Wisuda</h3>
-
+    <div class="kategori-item">
+      <h3>Buket Custom</h3>
       <p>
-        Hampers spesial untuk merayakan kelulusan dan memberikan
-        ucapan selamat kepada orang terdekat.
+        Buket yang dapat disesuaikan dengan tema, warna,
+        dan keinginanmu.
       </p>
+    </div>
 
-      <p class="price">Rp185.000</p>
-
-      <div class="card-actions">
-        <a class="button" href="kontak.html">Beli</a>
-        <a href="#harga-title">Detail</a>
-      </div>
-    </article>
-
+    <div class="kategori-item">
+      <h3>Hampers</h3>
+      <p>
+        Pilihan paket hadiah cantik untuk wisuda, hari guru,
+        dan perayaan spesial lainnya.
+      </p>
+    </div>
   </div>
 </section>
+   <!-- Produk Pilihan: Terintegrasi dengan JavaScript P09 -->
+    <section class="section" aria-labelledby="produk-pilihan-title">
+  <div class="section-header">
+    <h2 id="produk-pilihan-title">Produk Pilihan</h2>
+    <p id="produk-ringkasan" class="produk-ringkasan">
+      Temukan hadiah manis untuk orang tersayang.
+    </p>
+  </div>  
+  <!-- Kartu produk dibuat secara dinamis oleh js/app.js -->  
+   <div id="produk-dinamis" class="product-grid js-product-grid"></div>
+</section>
+
+
   <!-- Tabel Harga -->
     <section aria-labelledby="harga-title">
 

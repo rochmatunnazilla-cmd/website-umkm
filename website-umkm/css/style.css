@@ -1985,13 +1985,6 @@ section[aria-labelledby="informasi-title"] article {
 
 /* P09 - Produk Dinamis nai_zell.id */
 /* Grid produk */
-
-/* ========================================
-   P09 - PRODUK DINAMIS nai_zell.id
-   Tema: Putih dengan aksen pink keunguan
-======================================== */
-
-/* Grid produk */
 .js-product-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2215,4 +2208,19 @@ section[aria-labelledby="informasi-title"] article {
   .js-product-grid {
     grid-template-columns: 1fr;
   }
+}
+
+
+/* P10 - STATUS STOK PRODUK */
+
+.stock-badge.warning {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+/* PRODUK UNGGULAN */
+
+#produk-unggulan {
+  font-weight: 700;
+  color: var(--color-primary, #6f3b1f);
 }

@@ -2224,3 +2224,44 @@ section[aria-labelledby="informasi-title"] article {
   font-weight: 700;
   color: var(--color-primary, #6f3b1f);
 }
+
+
+/* P11 - Filter Produk */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block: 1rem 1.5rem;
+}
+
+.filter-button {
+  border: 1px solid #efd7e2;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #59404d;
+  padding: 0.65rem 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filter-button:hover,
+.filter-button:focus-visible {
+  border-color: #8b6aa8;
+  outline: 3px solid rgb(139 106 168 / 20%);
+  outline-offset: 2px;
+}
+
+.filter-button.is-active {
+  background: #8b6aa8;
+  border-color: #8b6aa8;
+  color: #ffffff;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  border: 1px dashed #c9a9bb;
+  border-radius: 1rem;
+  padding: 1rem;
+  background: #fff8fb;
+  color: #59404d;
+}

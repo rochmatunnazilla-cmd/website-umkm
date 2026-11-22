@@ -1770,7 +1770,6 @@ section[aria-labelledby="informasi-title"] article {
 }
 
 /* Navigasi hamburger di HP */
-
 .nav-toggle {
   display: none;
   flex-direction: column;
@@ -1794,7 +1793,6 @@ section[aria-labelledby="informasi-title"] article {
 }
 
 /* Menu navigasi HP */
-
 @media (max-width: 671px) {
   .header-inner {
     flex-direction: row;
@@ -1828,7 +1826,6 @@ section[aria-labelledby="informasi-title"] article {
 }
 
 /* Navigasi laptop dan desktop */
-
 @media (min-width: 42rem) {
   .nav-toggle {
     display: none;
@@ -1844,7 +1841,6 @@ section[aria-labelledby="informasi-title"] article {
 }
 
 /* Kontak singkat */
-
 #kontak-singkat {
   width: 100%;
   max-width: 1100px;
@@ -1890,7 +1886,6 @@ section[aria-labelledby="informasi-title"] article {
 }
 
 /* Kontak singkat di tablet */
-
 @media (min-width: 601px) and (max-width: 900px) {
   #kontak-singkat {
     padding: 32px 20px;
@@ -1903,7 +1898,6 @@ section[aria-labelledby="informasi-title"] article {
 }
 
 /* Kontak singkat di HP */
-
 @media (max-width: 600px) {
   #kontak-singkat {
     width: 100%;
@@ -2212,14 +2206,12 @@ section[aria-labelledby="informasi-title"] article {
 
 
 /* P10 - STATUS STOK PRODUK */
-
 .stock-badge.warning {
   background: #fef3c7;
   color: #92400e;
 }
 
 /* PRODUK UNGGULAN */
-
 #produk-unggulan {
   font-weight: 700;
   color: var(--color-primary, #6f3b1f);
@@ -2264,4 +2256,186 @@ section[aria-labelledby="informasi-title"] article {
   padding: 1rem;
   background: #fff8fb;
   color: #59404d;
+}
+
+
+/* P12 - VALIDATION DAN LOCAL STORAGE */
+/* PESAN ERROR */
+.field-error,
+.form-feedback {
+  margin: 0.4rem 0;
+  color: #b85b78;
+  font-weight: 700;
+}
+
+.field-error {
+  min-height: 1.4rem;
+}
+
+/* Tampilan field ketika tidak valid */
+[aria-invalid="true"] {
+  border-color: #b85b78;
+  box-shadow: 0 0 0 3px rgb(184 91 120 / 15%);
+}
+
+/* Status berhasil */
+.form-feedback.success {
+  color: #6b8e72;
+}
+
+
+/* PANEL PREFERENSI KONTAK */
+.preference-panel {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid #efd7e2;
+  border-radius: 1rem;
+  background: #ffffff;
+}
+
+.preference-panel h2 {
+  margin-top: 0;
+  color: #59404d;
+}
+
+.preference-description {
+  color: #59404d;
+  line-height: 1.6;
+}
+
+/* Pilihan media kontak */
+.preference-options {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+
+.preference-options label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #59404d;
+  font-weight: 700;
+}
+
+.preference-options input[type="checkbox"] {
+  width: auto;
+  accent-color: #8b6aa8;
+  cursor: pointer;
+}
+
+
+/* TOMBOL PREFERENSI */
+.preference-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.preference-actions button {
+  padding: 0.8rem 1.25rem;
+  border: 1px solid #8b6aa8;
+  border-radius: 0.75rem;
+  background: #8b6aa8;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+/* Hover tombol */
+.preference-actions button:hover {
+  background: #76558f;
+  transform: translateY(-2px);
+}
+
+/* Tombol Simpan Preferensi */
+#simpan-preferensi {
+  background: #8b6aa8;
+  border-color: #8b6aa8;
+  color: #ffffff;
+}
+
+/* Tombol Hapus Preferensi */
+#hapus-preferensi {
+  background: #fff0f5;
+  border-color: #d88da9;
+  color: #a64d70;
+}
+
+#hapus-preferensi:hover {
+  background: #f8dce8;
+  border-color: #c87596;
+  color: #873b5b;
+}
+
+/* Focus tombol */
+.preference-actions button:focus-visible {
+  outline: 3px solid #dca9c3;
+  outline-offset: 3px;
+}
+
+/* Status preferensi */
+#status-preferensi {
+  margin-block: 1rem;
+  color: #8b6aa8;
+  font-weight: 700;
+}
+
+
+/* PREVIEW DATA */
+.preview-section {
+  margin-top: 1.5rem;
+}
+
+.preview-section h2 {
+  margin-bottom: 1rem;
+  color: #a45f80;
+}
+
+#preview-form {
+  display: block;
+  width: 100%;
+  min-height: 72px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+
+  background: #ffffff;
+  border: 1px solid #e8cdbb;
+  border-radius: 1.25rem;
+
+  color: #24180f;
+  font-family: monospace;
+  font-size: 1rem;
+  line-height: 1.6;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+
+/* RESPONSIVE MOBILE */
+@media (max-width: 600px) {
+  .preference-panel {
+    padding: 1.1rem;
+  }
+
+  .preference-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .preference-actions button {
+    width: 100%;
+  }
+
+  #preview-form {
+    padding: 1rem;
+    font-size: 0.9rem;
+  }
 }

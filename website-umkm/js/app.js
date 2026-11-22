@@ -237,9 +237,8 @@ console.table(produkUmkm);
 // Function Render produk P11
 function renderProduk(kategoriAktif = "Semua") {
   if (!produkGrid || !produkStatus) {
-    console.warn("Target render produk tidak ditemukan.");
-    return;
-  }
+  return;
+}
 
   // Memfilter produk berdasarkan kategori
   const produkTampil = kategoriAktif === "Semua"
@@ -310,5 +309,7 @@ tombolFilter.forEach((tombol) => {
   });
 });
 
-// Menampilkan seluruh produk saat halaman dibuka
-renderProduk();
+// Menampilkan produk hanya jika target HTML tersedia
+if (produkGrid && produkStatus) {
+  renderProduk();
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "buket-uang",
+    "name": "Buket Uang",
+    "category": "Buket Hadiah",
+    "price": 75000,
+    "stock": 10,
+    "featured": true,
+    "description": "Buket uang yang cocok untuk hadiah spesial.",
+    "image": "assets/images/buket-uang.jpg"
+  },
+  {
+    "id": "buket-boneka",
+    "name": "Buket Boneka",
+    "category": "Buket Hadiah",
+    "price": 85000,
+    "stock": 4,
+    "featured": true,
+    "description": "Buket boneka untuk hadiah orang tersayang.",
+    "image": "assets/images/buket-boneka.jpg"
+  },
+  {
+    "id": "buket-artificial",
+    "name": "Buket Bunga Artificial",
+    "category": "Buket Bunga",
+    "price": 70000,
+    "stock": 8,
+    "featured": true,
+    "description": "Buket bunga artificial yang cantik dan tahan lama.",
+    "image": "assets/images/buket-artificial.jpg"
+  },
+  {
+    "id": "buket-satin",
+    "name": "Buket Bunga Satin",
+    "category": "Buket Bunga",
+    "price": 100000,
+    "stock": 0,
+    "featured": false,
+    "description": "Buket bunga satin dengan tampilan elegan.",
+    "image": "assets/images/buket-satin.jpg"
+  },
+  {
+    "id": "buket-snack",
+    "name": "Buket Snack",
+    "category": "Buket Hadiah",
+    "price": 60000,
+    "stock": 3,
+    "featured": true,
+    "description": "Buket berisi aneka snack untuk hadiah.",
+    "image": "assets/images/buket-snack.jpg"
+  },
+  {
+    "id": "buket-custom",
+    "name": "Buket Custom",
+    "category": "Buket Custom",
+    "price": 80000,
+    "stock": 12,
+    "featured": false,
+    "description": "Buket yang dapat disesuaikan dengan permintaan.",
+    "image": "assets/images/buket-custom.jpg"
+  },
+  {
+    "id": "hampers-hari-guru",
+    "name": "Hampers Hari Guru",
+    "category": "Hampers",
+    "price": 55000,
+    "stock": 6,
+    "featured": false,
+    "description": "Hampers spesial untuk hadiah Hari Guru.",
+    "image": "assets/images/hampers-hari-guru.jpg"
+  },
+  {
+    "id": "hampers-scrapframe",
+    "name": "Hampers Scrapframe",
+    "category": "Hampers",
+    "price": 175000,
+    "stock": 2,
+    "featured": true,
+    "description": "Hampers scrapframe untuk kenang-kenangan.",
+    "image": "assets/images/hampers-scrapframe.jpg"
+  },
+  {
+    "id": "hampers-wisuda",
+    "name": "Hampers Wisuda",
+    "category": "Hampers",
+    "price": 185000,
+    "stock": 5,
+    "featured": true,
+    "description": "Hampers spesial untuk hadiah wisuda.",
+    "image": "assets/images/hampers-wisuda.jpg"
+  }
+]

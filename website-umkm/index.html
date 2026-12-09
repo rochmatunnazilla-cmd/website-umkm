@@ -1,10 +1,16 @@
 <!doctype html>
 <html lang="id">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>nai_zell.id - Buket & Hampers</title>
 
+  <!-- Bootstrap 5.3.9 CSS: dimuat SEBELUM style.css agar custom CSS bisa menimpa -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+
+  <!-- Custom CSS nai_zell.id: harus setelah Bootstrap -->
   <link rel="stylesheet" href="css/style.css">
   <script src="js/app.js" defer></script>
 </head>
@@ -14,141 +20,177 @@
   <a class="skip-link" href="#konten">Lewati ke konten utama</a>
 
   <!-- Header dan Navigasi -->
-  <div class="header-inner">
-    <a class="brand" href="index.html">nai_zell.id</a>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="index.html">nai_zell.id</a>
 
-    <button id="navToggle" class="nav-toggle" type="button"
-      aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navMenu">
-      <span></span><span></span><span></span>
-    </button>
+      <button id="navToggle" class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false"
+        aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
 
-    <nav id="navMenu" aria-label="Navigasi utama">
-      <a href="index.html" aria-current="page">Beranda</a>
-      <a href="tentang.html">Tentang Kami</a>
-      <a href="produk.html">Produk</a>
-      <a href="galeri.html">Galeri</a>
-      <a href="kontak.html">Kontak</a>
-    </nav>
-  </div>
+      <nav id="navMenu" aria-label="Navigasi utama">
+        <a href="index.html" aria-current="page">Beranda</a>
+        <a href="tentang.html">Tentang Kami</a>
+        <a href="produk.html">Produk</a>
+        <a href="galeri.html">Galeri</a>
+        <a href="kontak.html">Kontak</a>
+      </nav>
+    </div>
+  </header>
 
-  <main id="konten">
-    <!-- Hero -->
+  <!-- Konten Utama: container Bootstrap -->
+  <main id="konten" class="container">
+
+    <!-- Hero: kotak pink (custom) berisi row + col Bootstrap -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-content">
-        <p class="eyebrow">UMKM PEKALONGAN</p>
-        <h1 id="hero-title">nai_zell.id</h1>
+      <div class="row align-items-center g-4">
+        <div class="hero-content col-md-7">
+          <p class="eyebrow">UMKM PEKALONGAN</p>
+          <h1 id="hero-title">nai_zell.id</h1>
 
-        <p>Buket cantik dan kreatif untuk menemani berbagai momen spesial, mulai dari ulang tahun, wisuda, hingga hadiah untuk orang tersayang.</p>
+          <p>
+            Buket cantik dan kreatif untuk menemani berbagai momen spesial,
+            mulai dari ulang tahun, wisuda, hingga hadiah untuk orang tersayang.
+          </p>
 
-        <button id="promoButton" type="button">Lihat Promo Hari Ini</button>
+          <button id="promoButton" class="btn btn-primary" type="button">
+            Lihat Promo Hari Ini
+          </button>
+        </div>
+
+        <div class="col-md-5 text-center">
+          <img class="hero-image img-fluid" src="assets/images/buket-utama.jpg" width="1079" height="1079"
+            alt="Buket utama nai_zell.id">
+        </div>
       </div>
-
-      <img class="hero-image" src="assets/images/buket-utama.jpg"
-        width="1079" height="1079" alt="Buket utama nai_zell.id">
     </section>
 
-    <!-- Etalase Produk -->
+    <!-- Etalase Produk: row + col + card -->
     <section class="etalase" aria-labelledby="etalase-title">
       <p class="etalase-label">KOLEKSI BUKET</p>
-      <h2 id="etalase-title">Etalase Produk</h2>
+      <h2 id="etalase-title" class="mb-4">Etalase Produk</h2>
 
-      <div class="etalase-list">
-        <!-- Buket Uang -->
-        <article class="etalase-item">
-          <img src="assets/images/buket-uang.jpg" width="640" height="360" alt="Buket uang">
+      <div class="row g-4">
 
-          <div class="etalase-info">
-            <h3>Buket Uang</h3>
-            <p>Buket uang yang cocok diberikan sebagai hadiah.</p>
-            <p class="price">Rp75.000</p>
-          </div>
-        </article>
+        <div class="col-sm-6 col-lg-4">
+          <article class="card h-100 shadow-sm text-start">
+            <img src="assets/images/buket-uang.jpg" class="card-img-top" alt="Buket uang">
+            <div class="card-body">
+              <h3 class="card-title h5">Buket Uang</h3>
+              <p class="card-text">Buket uang yang cocok diberikan sebagai hadiah.</p>
+              <p class="price mb-0">Rp75.000</p>
+            </div>
+          </article>
+        </div>
 
-        <!-- Buket Boneka -->
-        <article class="etalase-item">
-          <img src="assets/images/buket-boneka.jpg" width="640" height="360" alt="Buket boneka">
+        <div class="col-sm-6 col-lg-4">
+          <article class="card h-100 shadow-sm text-start">
+            <img src="assets/images/buket-boneka.jpg" class="card-img-top" alt="Buket boneka">
+            <div class="card-body">
+              <h3 class="card-title h5">Buket Boneka</h3>
+              <p class="card-text">Buket boneka dengan tampilan yang lucu dan menarik.</p>
+              <p class="price mb-0">Rp85.000</p>
+            </div>
+          </article>
+        </div>
 
-          <div class="etalase-info">
-            <h3>Buket Boneka</h3>
-            <p>Buket boneka dengan tampilan yang lucu dan menarik.</p>
-            <p class="price">Rp85.000</p>
-          </div>
-        </article>
+        <div class="col-sm-6 col-lg-4">
+          <article class="card h-100 shadow-sm text-start">
+            <img src="assets/images/buket-artificial.jpg" class="card-img-top" alt="Buket bunga artificial">
+            <div class="card-body">
+              <h3 class="card-title h5">Buket Bunga Artificial</h3>
+              <p class="card-text">Buket bunga artificial yang cantik dan tahan lama.</p>
+              <p class="price mb-0">Rp70.000</p>
+            </div>
+          </article>
+        </div>
 
-        <!-- Buket Artificial -->
-        <article class="etalase-item">
-          <img src="assets/images/buket-artificial.jpg" width="640" height="360" alt="Buket bunga artificial">
+        <div class="col-sm-6 col-lg-4">
+          <article class="card h-100 shadow-sm text-start">
+            <img src="assets/images/buket-satin.jpg" class="card-img-top" alt="Buket bunga satin">
+            <div class="card-body">
+              <h3 class="card-title h5">Buket Bunga Satin</h3>
+              <p class="card-text">Buket bunga satin dengan tampilan yang elegan.</p>
+              <p class="price mb-0">Rp100.000</p>
+            </div>
+          </article>
+        </div>
 
-          <div class="etalase-info">
-            <h3>Buket Bunga Artificial</h3>
-            <p>Buket bunga artificial yang cantik dan tahan lama.</p>
-            <p class="price">Rp70.000</p>
-          </div>
-        </article>
+        <div class="col-sm-6 col-lg-4">
+          <article class="card h-100 shadow-sm text-start">
+            <img src="assets/images/buket-snack.jpg" class="card-img-top" alt="Buket snack">
+            <div class="card-body">
+              <h3 class="card-title h5">Buket Snack</h3>
+              <p class="card-text">Buket berisi aneka snack yang cocok untuk hadiah.</p>
+              <p class="price mb-0">Rp60.000</p>
+            </div>
+          </article>
+        </div>
 
-        <!-- Buket Satin -->
-        <article class="etalase-item">
-          <img src="assets/images/buket-satin.jpg" width="640" height="360" alt="Buket bunga satin">
+        <div class="col-sm-6 col-lg-4">
+          <article class="card h-100 shadow-sm text-start">
+            <img src="assets/images/buket-custom.jpg" class="card-img-top" alt="Buket custom" loading="lazy">
+            <div class="card-body">
+              <h3 class="card-title h5">Buket Custom</h3>
+              <p class="card-text">Buket yang dapat disesuaikan dengan tema dan keinginan pelanggan.</p>
+              <p class="price mb-0">Rp80.000</p>
+            </div>
+          </article>
+        </div>
 
-          <div class="etalase-info">
-            <h3>Buket Bunga Satin</h3>
-            <p>Buket bunga satin dengan tampilan yang elegan.</p>
-            <p class="price">Rp100.000</p>
-          </div>
-        </article>
-
-        <!-- Buket Snack -->
-        <article class="etalase-item">
-          <img src="assets/images/buket-snack.jpg" width="640" height="360" alt="Buket snack">
-
-          <div class="etalase-info">
-            <h3>Buket Snack</h3>
-            <p>Buket berisi aneka snack yang cocok untuk hadiah.</p>
-            <p class="price">Rp60.000</p>
-          </div>
-        </article>
-
-        <!-- Buket Custom -->
-        <article class="etalase-item">
-          <img src="assets/images/buket-custom.jpg" width="640" height="360"
-            loading="lazy" alt="Buket custom">
-
-          <div class="etalase-info">
-            <h3>Buket Custom</h3>
-            <p>Buket yang dapat disesuaikan dengan tema dan keinginan pelanggan.</p>
-            <p class="price">Rp80.000</p>
-          </div>
-        </article>
       </div>
     </section>
 
-    <!-- Kontak Singkat -->
-    <section id="kontak-singkat" aria-labelledby="kontak-title">
-      <p class="contact-label">HUBUNGI KAMI</p>
-      <h2 id="kontak-title">Kontak Singkat</h2>
+    <!-- Informasi Layanan: row + col + card + button -->
+    <section class="py-4" aria-labelledby="layanan-title">
+      <div class="text-center mb-4">
+        <p class="eyebrow">INFORMASI UMKM</p>
+        <h2 id="layanan-title">Informasi Layanan</h2>
+        <p>Temukan informasi lokasi dan cara menghubungi kami.</p>
+      </div>
 
-      <p>Untuk informasi produk dan pemesanan, silakan hubungi nai_zell.id atau kunjungi lokasi UMKM pada jam layanan.</p>
+      <div class="row g-4">
 
-      <!-- Lokasi -->
-      <article>
-        <h3>Lokasi</h3>
-        <p>Gg. Totogan, Desa Wiroditan, Kecamatan Bojong</p>
-        <a href="https://wa.me/6281234567890" target="_blank" rel="noopener">Hubungi kami melalui WhatsApp</a>
-      </article>
+        <div class="col-md-6 col-lg-4">
+          <article class="card h-100 shadow-sm">
+            <div class="card-body p-4">
+              <h3 class="h5">Lokasi</h3>
+              <p class="card-text">
+                Gg. Totogan, Desa Wiroditan, Kecamatan Bojong.
+              </p>
+            </div>
+          </article>
+        </div>
 
-      <!-- Jam Layanan -->
-      <article>
-        <h3>Jam Layanan</h3>
-        <p>Setiap hari, 08.00 - 20.00 WIB</p>
-      </article>
+        <div class="col-md-6 col-lg-4">
+          <article class="card h-100 shadow-sm">
+            <div class="card-body p-4">
+              <h3 class="h5">Jam Layanan</h3>
+              <p class="card-text">
+                Setiap hari, pukul 08.00–20.00 WIB.
+              </p>
+            </div>
+          </article>
+        </div>
 
-      <!-- Instagram -->
-      <article>
-        <h3>Instagram</h3>
-        <p>Ikuti kami untuk melihat koleksi buket dan informasi terbaru.</p>
-        <a href="https://www.instagram.com/nai_zell.id/" target="_blank" rel="noopener">@nai_zell.id</a>
-      </article>
+        <div class="col-md-6 col-lg-4">
+          <article class="card h-100 shadow-sm">
+            <div class="card-body p-4">
+              <h3 class="h5">WhatsApp</h3>
+              <p class="card-text">
+                Hubungi kami untuk informasi produk dan pemesanan.
+              </p>
+              <a class="btn btn-primary" href="https://wa.me/6281234567890" target="_blank" rel="noopener">
+                Hubungi WhatsApp
+              </a>
+            </div>
+          </article>
+        </div>
+
+      </div>
     </section>
+
   </main>
 
   <!-- Footer -->
@@ -156,6 +198,13 @@
     <p>&copy; 2026 nai_zell.id.</p>
   </footer>
 
+  <!-- Bootstrap JS bundle: SEBELUM script proyek -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"
+    defer></script>
+
+  <!-- Menu hamburger dan fungsi umum -->
   <script src="js/script.js"></script>
 </body>
+
 </html>

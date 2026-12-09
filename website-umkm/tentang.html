@@ -1,10 +1,16 @@
 <!doctype html>
 <html lang="id">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tentang Kami - nai_zell.id</title>
 
+  <!-- Bootstrap 5.3.9 CSS: dimuat SEBELUM style.css agar custom CSS bisa menimpa -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+
+  <!-- Custom CSS nai_zell.id: harus setelah Bootstrap -->
   <link rel="stylesheet" href="css/style.css">
   <script src="js/app.js" defer></script>
 </head>
@@ -14,24 +20,28 @@
   <a class="skip-link" href="#konten">Lewati ke konten utama</a>
 
   <!-- Header dan Navigasi -->
-  <div class="header-inner">
-    <a class="brand" href="index.html">nai_zell.id</a>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="index.html">nai_zell.id</a>
 
-    <button id="navToggle" class="nav-toggle" type="button"
-      aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navMenu">
-      <span></span><span></span><span></span>
-    </button>
+      <button id="navToggle" class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false"
+        aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
 
-    <nav id="navMenu" aria-label="Navigasi utama">
-      <a href="index.html">Beranda</a>
-      <a href="tentang.html" aria-current="page">Tentang Kami</a>
-      <a href="produk.html">Produk</a>
-      <a href="galeri.html">Galeri</a>
-      <a href="kontak.html">Kontak</a>
-    </nav>
-  </div>
+      <nav id="navMenu" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="tentang.html" aria-current="page">Tentang Kami</a>
+        <a href="produk.html">Produk</a>
+        <a href="galeri.html">Galeri</a>
+        <a href="kontak.html">Kontak</a>
+      </nav>
+    </div>
+  </header>
 
-  <main id="konten">
+  <!-- Konten Utama: container Bootstrap -->
+  <main id="konten" class="container">
+
     <!-- Bagian Pembuka -->
     <section class="about-hero" aria-labelledby="about-title">
       <p class="about-label">TENTANG UMKM</p>
@@ -39,48 +49,67 @@
       <p>Kenali lebih dekat nai_zell.id, penyedia buket dan hampers untuk berbagai momen spesial.</p>
     </section>
 
-    <!-- Cerita Kami -->
-    <section class="about-story" aria-labelledby="story-title">
-      <div class="about-photo">
-        <img src="assets/images/buket-utama.jpg" width="640" height="360"
-          loading="lazy" alt="Buket bunga pink dengan hiasan kupu-kupu dan tulisan Happy Birthday">
-      </div>
+    <!-- Cerita Kami: row + col (foto 5 kolom, teks 7 kolom) -->
+    <section class="about-story py-3" aria-labelledby="story-title">
+      <div class="row align-items-center g-4">
+        <div class="col-md-5">
+          <img class="about-photo img-fluid rounded-4 shadow-sm border border-5 border-white"
+            src="assets/images/buket-utama.jpg" width="640" height="360" loading="lazy"
+            alt="Buket bunga pink dengan hiasan kupu-kupu dan tulisan Happy Birthday">
+        </div>
 
-      <div class="about-text">
-        <p class="about-label">CERITA KAMI</p>
-        <h2 id="story-title">Tentang nai_zell.id</h2>
+        <div class="col-md-7">
+          <p class="about-label">CERITA KAMI</p>
+          <h2 id="story-title">Tentang nai_zell.id</h2>
 
-        <p>nai_zell.id merupakan UMKM yang menyediakan berbagai macam buket dan hampers untuk menemani berbagai momen spesial.</p>
+          <p>nai_zell.id merupakan UMKM yang menyediakan berbagai macam buket dan hampers untuk menemani berbagai momen
+            spesial.</p>
 
-        <p>Produk yang tersedia dapat digunakan sebagai hadiah untuk ulang tahun, wisuda, maupun diberikan kepada orang tersayang. Setiap buket dibuat dengan memperhatikan kreativitas, kerapian, dan kebutuhan pelanggan.</p>
+          <p>Produk yang tersedia dapat digunakan sebagai hadiah untuk ulang tahun, wisuda, maupun diberikan kepada
+            orang tersayang. Setiap buket dibuat dengan memperhatikan kreativitas, kerapian, dan kebutuhan pelanggan.
+          </p>
+        </div>
       </div>
     </section>
 
-    <!-- Nilai yang Diutamakan -->
-    <section class="about-values" aria-labelledby="values-title">
+    <!-- Nilai yang Diutamakan: row + col + card -->
+    <section class="about-values text-center" aria-labelledby="values-title">
       <p class="about-label">NILAI KAMI</p>
       <h2 id="values-title">Yang Kami Utamakan</h2>
 
-      <div class="value-list">
-        <article class="value-card">
-          <span>01</span>
-          <h3>Kreativitas</h3>
-          <p>Menghadirkan ide dan tampilan buket yang menarik untuk berbagai kebutuhan.</p>
-        </article>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <article class="value-card card h-100 shadow-sm text-start">
+            <div class="card-body p-4">
+              <span>01</span>
+              <h3 class="h5">Kreativitas</h3>
+              <p class="card-text">Menghadirkan ide dan tampilan buket yang menarik untuk berbagai kebutuhan.</p>
+            </div>
+          </article>
+        </div>
 
-        <article class="value-card">
-          <span>02</span>
-          <h3>Kerapian</h3>
-          <p>Memperhatikan detail dan kerapian agar buket terlihat lebih cantik dan berkesan.</p>
-        </article>
+        <div class="col-md-6 col-lg-4">
+          <article class="value-card card h-100 shadow-sm text-start">
+            <div class="card-body p-4">
+              <span>02</span>
+              <h3 class="h5">Kerapian</h3>
+              <p class="card-text">Memperhatikan detail dan kerapian agar buket terlihat lebih cantik dan berkesan.</p>
+            </div>
+          </article>
+        </div>
 
-        <article class="value-card">
-          <span>03</span>
-          <h3>Custom</h3>
-          <p>Menyesuaikan pesanan dengan tema dan keinginan pelanggan.</p>
-        </article>
+        <div class="col-md-6 col-lg-4">
+          <article class="value-card card h-100 shadow-sm text-start">
+            <div class="card-body p-4">
+              <span>03</span>
+              <h3 class="h5">Custom</h3>
+              <p class="card-text">Menyesuaikan pesanan dengan tema dan keinginan pelanggan.</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
+
   </main>
 
   <!-- Footer -->
@@ -88,6 +117,13 @@
     <p>&copy; 2026 nai_zell.id.</p>
   </footer>
 
+  <!-- Bootstrap JS bundle: SEBELUM script proyek -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"
+    defer></script>
+
+  <!-- Menu hamburger dan fungsi umum -->
   <script src="js/script.js"></script>
 </body>
+
 </html>

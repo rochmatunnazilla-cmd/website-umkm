@@ -237,15 +237,15 @@ console.table(produkUmkm);
 // Function Render produk P11
 function renderProduk(kategoriAktif = "Semua") {
   if (!produkGrid || !produkStatus) {
-  return;
-}
+    return;
+  }
 
   // Memfilter produk berdasarkan kategori
   const produkTampil = kategoriAktif === "Semua"
     ? produkUmkm
     : produkUmkm.filter(
-        (produk) => produk.kategori === kategoriAktif
-      );
+      (produk) => produk.kategori === kategoriAktif
+    );
 
   // Mengosongkan tampilan produk sebelumnya
   produkGrid.replaceChildren();
@@ -277,8 +277,8 @@ function renderProduk(kategoriAktif = "Semua") {
 
   if (unggulan) {
     const produkUnggulan = produkTampil.find(
-  (produk) => produk.unggulan === true
-);
+      (produk) => produk.unggulan === true
+    );
 
     unggulan.textContent = produkUnggulan
       ? `Produk unggulan: ${produkUnggulan.nama}`

@@ -1,5 +1,6 @@
 "use strict";
 // P13 - Fetch API dan JSON
+// P14 - Kartu produk memakai Bootstrap grid (col-*) dan component card
 
 // Lokasi file JSON
 const DATA_URL = "data/products.json";
@@ -31,7 +32,7 @@ function statusStok(stok) {
   if (stok <= 0) {
     return {
       label: "Habis",
-      className: "warning"
+      className: "empty"
     };
   }
 
@@ -63,13 +64,18 @@ function setStatus(state, message) {
 
 // Membuat Elemen Produk
 function buatElemenProduk(produk) {
-  const card = document.createElement("article");
-  card.classList.add("product-card", "js-product-card");
+  // Kolom Bootstrap: anak langsung dari #produk-dinamis (.row g-4)
+  const column = document.createElement("article");
+  column.classList.add("col-md-6", "col-lg-4");
+
+  // Bootstrap card; class lama dipertahankan agar tampilan brand tetap sama
+  const card = document.createElement("div");
+  card.classList.add("card", "product-card", "js-product-card", "h-100");
 
   // Badge produk unggulan
   if (produk.featured) {
     const badge = document.createElement("span");
-    badge.classList.add("product-badge");
+    badge.classList.add("badge", "product-badge");
     badge.textContent = "Produk Unggulan";
     card.append(badge);
   }
@@ -107,7 +113,7 @@ function buatElemenProduk(produk) {
   // Status stok
   const status = statusStok(produk.stock);
   const stock = document.createElement("span");
-  stock.classList.add("stock-badge");
+  stock.classList.add("badge", "stock-badge");
 
   if (status.className) {
     stock.classList.add(status.className);
@@ -128,28 +134,41 @@ function buatElemenProduk(produk) {
   actions.classList.add("card-actions");
 
   const buyLink = document.createElement("a");
-  buyLink.classList.add("button");
+  buyLink.classList.add("btn", "btn-primary", "btn-sm");
   buyLink.href = "kontak.html";
   buyLink.textContent = "Beli";
+  // Nama aksesibel yang jelas untuk pembaca layar (teks "Beli" tetap tampil)
+  buyLink.setAttribute("aria-label", `Beli ${produk.name}`);
 
   const detailLink = document.createElement("a");
+  detailLink.classList.add("btn", "btn-outline-secondary", "btn-sm");
   detailLink.href = "#harga-title";
   detailLink.textContent = "Detail";
+  detailLink.setAttribute("aria-label", `Detail harga ${produk.name}`);
 
   actions.append(buyLink, detailLink);
   card.append(actions);
 
-  return card;
+  // Card dibungkus kolom Bootstrap
+  column.append(card);
+
+  return column;
 }
 
 // Empty State
 
 function buatEmptyState(kategori) {
+  // Dibungkus col-12 agar mengisi satu baris penuh pada .row
+  const column = document.createElement("div");
+  column.classList.add("col-12");
+
   const empty = document.createElement("p");
   empty.classList.add("empty-state");
   empty.textContent = `Belum ada produk pada kategori ${kategori}.`;
 
-  return empty;
+  column.append(empty);
+
+  return column;
 }
 
 // Render Produk

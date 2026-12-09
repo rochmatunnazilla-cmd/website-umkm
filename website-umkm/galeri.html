@@ -1,10 +1,16 @@
 <!doctype html>
 <html lang="id">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Galeri - nai_zell.id</title>
 
+  <!-- Bootstrap 5.3.9 CSS: dimuat SEBELUM style.css agar custom CSS bisa menimpa -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+
+  <!-- Custom CSS nai_zell.id: harus setelah Bootstrap -->
   <link rel="stylesheet" href="css/style.css">
   <script src="js/app.js" defer></script>
 </head>
@@ -14,144 +20,182 @@
   <a class="skip-link" href="#konten">Lewati ke konten utama</a>
 
   <!-- Header dan Navigasi -->
-  <div class="header-inner">
-    <a class="brand" href="index.html">nai_zell.id</a>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="index.html">nai_zell.id</a>
 
-    <button id="navToggle" class="nav-toggle" type="button"
-      aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navMenu">
-      <span></span><span></span><span></span>
-    </button>
+      <button id="navToggle" class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false"
+        aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
 
-    <nav id="navMenu" aria-label="Navigasi utama">
-      <a href="index.html">Beranda</a>
-      <a href="tentang.html">Tentang Kami</a>
-      <a href="produk.html">Produk</a>
-      <a href="galeri.html" aria-current="page">Galeri</a>
-      <a href="kontak.html">Kontak</a>
-    </nav>
-  </div>
+      <nav id="navMenu" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="tentang.html">Tentang Kami</a>
+        <a href="produk.html">Produk</a>
+        <a href="galeri.html" aria-current="page">Galeri</a>
+        <a href="kontak.html">Kontak</a>
+      </nav>
+    </div>
+  </header>
 
-  <!-- Konten Utama -->
-  <main id="konten">
-    <!-- Pembuka Galeri -->
+  <!-- Konten Utama: container Bootstrap -->
+  <main id="konten" class="container">
+
+    <!-- Pembuka Galeri: kotak pink (custom) berisi row + col Bootstrap -->
     <section class="about-hero gallery-hero" aria-labelledby="galeri-title">
-      <div class="gallery-hero-text">
-        <p class="about-label">GALERI</p>
-        <h1 id="galeri-title">Koleksi dan Proses<br>nai_zell.id</h1>
-        <p>Lihat berbagai koleksi buket dan proses kreatif di balik pembuatannya.</p>
-      </div>
+      <div class="row align-items-center g-3">
+        <div class="col-md-7">
+          <p class="about-label">GALERI</p>
+          <h1 id="galeri-title">Koleksi dan Proses<br>nai_zell.id</h1>
+          <p>Lihat berbagai koleksi buket dan proses kreatif di balik pembuatannya.</p>
+        </div>
 
-      <img src="assets/images/gheader-buket.png" width="640" height="360"
-        alt="Kumpulan buket bunga berwarna merah muda" class="gallery-hero-image">
+        <div class="col-md-5">
+          <img src="assets/images/gheader-buket.png" width="640" height="360"
+            alt="Kumpulan buket bunga berwarna merah muda" class="gallery-hero-image img-fluid">
+        </div>
+      </div>
     </section>
 
-    <!-- Galeri Produk -->
+    <!-- Galeri Produk: row + col + card -->
     <section aria-labelledby="koleksi-title">
-      <div class="section-heading">
+      <div class="section-heading d-flex flex-column align-items-start gap-3 mb-4">
         <div>
           <p class="about-label">KOLEKSI BUKET</p>
           <h2 id="koleksi-title">Koleksi Produk</h2>
           <p>Berbagai pilihan buket dengan warna dan desain yang cantik.</p>
         </div>
 
-        <span class="collection-count">6 Koleksi</span>
+        <span class="collection-count badge rounded-pill">6 Koleksi</span>
       </div>
 
-      <div class="gallery-grid">
+      <div class="row g-3">
         <!-- Buket Uang -->
-        <figure class="gallery-item">
-          <img src="assets/images/gbuket-uang.png" width="640" height="360"
-            loading="lazy" alt="Buket uang">
-          <figcaption>Buket Uang</figcaption>
-        </figure>
+        <div class="col-md-6">
+          <figure class="gallery-item card h-100 m-0">
+            <img class="card-img-top" src="assets/images/gbuket-uang.png" width="640" height="360" loading="lazy"
+              alt="Buket uang">
+            <figcaption class="card-body py-2">Buket Uang</figcaption>
+          </figure>
+        </div>
 
         <!-- Buket Boneka -->
-        <figure class="gallery-item">
-          <img src="assets/images/gbuket-boneka.png" width="640" height="360"
-            loading="lazy" alt="Buket boneka">
-          <figcaption>Buket Boneka</figcaption>
-        </figure>
+        <div class="col-md-6">
+          <figure class="gallery-item card h-100 m-0">
+            <img class="card-img-top" src="assets/images/gbuket-boneka.png" width="640" height="360" loading="lazy"
+              alt="Buket boneka">
+            <figcaption class="card-body py-2">Buket Boneka</figcaption>
+          </figure>
+        </div>
 
         <!-- Buket Bunga Artificial -->
-        <figure class="gallery-item">
-          <img src="assets/images/gbunga-artificial.png" width="640" height="360"
-            loading="lazy" alt="Buket bunga artificial">
-          <figcaption>Buket Bunga Artificial</figcaption>
-        </figure>
+        <div class="col-md-6">
+          <figure class="gallery-item card h-100 m-0">
+            <img class="card-img-top" src="assets/images/gbunga-artificial.png" width="640" height="360" loading="lazy"
+              alt="Buket bunga artificial">
+            <figcaption class="card-body py-2">Buket Bunga Artificial</figcaption>
+          </figure>
+        </div>
 
         <!-- Buket Bunga Satin -->
-        <figure class="gallery-item">
-          <img src="assets/images/gbunga-satin.png" width="640" height="360"
-            loading="lazy" alt="Buket bunga satin">
-          <figcaption>Buket Bunga Satin</figcaption>
-        </figure>
+        <div class="col-md-6">
+          <figure class="gallery-item card h-100 m-0">
+            <img class="card-img-top" src="assets/images/gbunga-satin.png" width="640" height="360" loading="lazy"
+              alt="Buket bunga satin">
+            <figcaption class="card-body py-2">Buket Bunga Satin</figcaption>
+          </figure>
+        </div>
 
         <!-- Buket Snack -->
-        <figure class="gallery-item">
-          <img src="assets/images/gbuket-snack.png" width="640" height="360"
-            loading="lazy" alt="Buket snack">
-          <figcaption>Buket Snack</figcaption>
-        </figure>
+        <div class="col-md-6">
+          <figure class="gallery-item card h-100 m-0">
+            <img class="card-img-top" src="assets/images/gbuket-snack.png" width="640" height="360" loading="lazy"
+              alt="Buket snack">
+            <figcaption class="card-body py-2">Buket Snack</figcaption>
+          </figure>
+        </div>
 
         <!-- Buket Custom -->
-        <figure class="gallery-item">
-          <img src="assets/images/gbuket-custom.png" width="640" height="360"
-            loading="lazy" alt="Buket custom">
-          <figcaption>Buket Custom</figcaption>
-        </figure>
+        <div class="col-md-6">
+          <figure class="gallery-item card h-100 m-0">
+            <img class="card-img-top" src="assets/images/gbuket-custom.png" width="640" height="360" loading="lazy"
+              alt="Buket custom">
+            <figcaption class="card-body py-2">Buket Custom</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <!-- Proses Pembuatan -->
+    <!-- Proses Pembuatan: row + col -->
     <section class="process-section" aria-labelledby="proses-title">
-      <div class="process-intro">
-        <p class="about-label">PROSES PEMBUATAN</p>
-        <h2 id="proses-title">Dari Bahan Menjadi Buket</h2>
-        <p>Lihat bagaimana setiap buket dibuat dengan penuh ketelitian dan cinta.</p>
-      </div>
+      <div class="row align-items-center g-4">
+        <div class="col-md-4">
+          <p class="about-label">PROSES PEMBUATAN</p>
+          <h2 id="proses-title">Dari Bahan Menjadi Buket</h2>
+          <p>Lihat bagaimana setiap buket dibuat dengan penuh ketelitian dan cinta.</p>
+        </div>
 
-      <div class="process-list">
-        <!-- Proses 1 -->
-        <figure class="process-item">
-          <img src="assets/images/gproses-persiapan-bahan.png" width="640" height="360"
-            loading="lazy" alt="Persiapan bahan buket">
-          <figcaption><span>1</span> Persiapan Bahan</figcaption>
-        </figure>
+        <div class="col-md-8">
+          <div class="row row-cols-2 row-cols-md-4 g-3">
+            <!-- Proses 1 -->
+            <div class="col">
+              <figure class="process-item m-0">
+                <img src="assets/images/gproses-persiapan-bahan.png" width="640" height="360" loading="lazy"
+                  alt="Persiapan bahan buket">
+                <figcaption><span>1</span> Persiapan Bahan</figcaption>
+              </figure>
+            </div>
 
-        <!-- Proses 2 -->
-        <figure class="process-item">
-          <img src="assets/images/gproses-penyusunan.png" width="640" height="360"
-            loading="lazy" alt="Penyusunan buket">
-          <figcaption><span>2</span> Penyusunan</figcaption>
-        </figure>
+            <!-- Proses 2 -->
+            <div class="col">
+              <figure class="process-item m-0">
+                <img src="assets/images/gproses-penyusunan.png" width="640" height="360" loading="lazy"
+                  alt="Penyusunan buket">
+                <figcaption><span>2</span> Penyusunan</figcaption>
+              </figure>
+            </div>
 
-        <!-- Proses 3 -->
-        <figure class="process-item">
-          <img src="assets/images/gproses-wrapping-dan-pita.png" width="640" height="360"
-            loading="lazy" alt="Proses wrapping dan pita">
-          <figcaption><span>3</span> Wrapping &amp; Pita</figcaption>
-        </figure>
+            <!-- Proses 3 -->
+            <div class="col">
+              <figure class="process-item m-0">
+                <img src="assets/images/gproses-wrapping-dan-pita.png" width="640" height="360" loading="lazy"
+                  alt="Proses wrapping dan pita">
+                <figcaption><span>3</span> Wrapping &amp; Pita</figcaption>
+              </figure>
+            </div>
 
-        <!-- Proses 4 -->
-        <figure class="process-item">
-          <img src="assets/images/gproses-hasil-akhir.png" width="640" height="360"
-            loading="lazy" alt="Hasil akhir buket">
-          <figcaption><span>4</span> Hasil Akhir</figcaption>
-        </figure>
+            <!-- Proses 4 -->
+            <div class="col">
+              <figure class="process-item m-0">
+                <img src="assets/images/gproses-hasil-akhir.png" width="640" height="360" loading="lazy"
+                  alt="Hasil akhir buket">
+                <figcaption><span>4</span> Hasil Akhir</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Audio -->
+    <!-- Audio: row + col -->
     <section class="audio-section" aria-labelledby="audio-title">
-      <p class="about-label">AUDIO</p>
-      <h2 id="audio-title">Suasana Kreatif nai_zell.id</h2>
-      <p>Dengarkan audio berikut sebagai pelengkap halaman galeri.</p>
+      <div class="row align-items-center g-3">
+        <div class="col-md-5">
+          <p class="about-label">AUDIO</p>
+          <h2 id="audio-title">Suasana Kreatif nai_zell.id</h2>
+          <p>Dengarkan audio berikut sebagai pelengkap halaman galeri.</p>
+        </div>
 
-      <audio controls preload="metadata">
-        <source src="assets/until-i-found-you-ref.mp3" type="audio/mp3">
-        Browser Anda tidak mendukung pemutar audio.
-      </audio>
+        <div class="col-md-7">
+          <audio class="w-100" controls preload="metadata">
+            <source src="assets/until-i-found-you-ref.mp3" type="audio/mp3">
+            Browser Anda tidak mendukung pemutar audio.
+          </audio>
+        </div>
+      </div>
     </section>
+
   </main>
 
   <!-- Footer -->
@@ -159,7 +203,13 @@
     <p>&copy; 2026 nai_zell.id.</p>
   </footer>
 
-  <!-- JavaScript -->
+  <!-- Bootstrap JS bundle: SEBELUM script proyek -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"
+    defer></script>
+
+  <!-- Menu hamburger dan fungsi umum -->
   <script src="js/script.js"></script>
 </body>
+
 </html>

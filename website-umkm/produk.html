@@ -1,11 +1,17 @@
 <!doctype html>
 <html lang="id">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Produk - nai_zell.id</title>
+
+  <!-- Bootstrap 5 CSS: dimuat SEBELUM style.css agar custom CSS bisa menimpa -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+
+  <!-- Custom CSS nai_zell.id: harus setelah Bootstrap -->
   <link rel="stylesheet" href="css/style.css">
-  <script type="module" src="js/catalog-api.js"></script>
 </head>
 
 <body>
@@ -17,8 +23,8 @@
     <div class="header-inner">
       <a class="brand" href="index.html">nai_zell.id</a>
 
-      <button id="navToggle" class="nav-toggle" type="button"
-        aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navMenu">
+      <button id="navToggle" class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false"
+        aria-controls="navMenu">
         <span></span><span></span><span></span>
       </button>
 
@@ -33,7 +39,7 @@
   </header>
 
   <!-- Konten Utama -->
-  <main id="konten">
+  <main id="konten" class="container">
 
     <!-- Pembuka Produk -->
     <section class="about-hero" aria-labelledby="produk-title">
@@ -42,66 +48,80 @@
       <p>Pilih berbagai jenis buket yang dapat disesuaikan dengan kebutuhan dan momen spesial.</p>
     </section>
 
-    <!-- Produk Baru -->
+    <!-- Produk Baru: Bootstrap grid + card (tetap semantik: figure/figcaption) -->
     <section id="produk-baru" aria-labelledby="produk-baru-title">
       <h2 id="produk-baru-title">Produk Baru</h2>
 
-      <div class="produk-list">
-        <figure class="produk-card">
-          <img src="assets/images/hampers-hari-guru.jpg"
-            alt="Hampers Hari Guru berupa karakter guru berhijab dengan hiasan lampu LED">
-          <figcaption>
-            <span class="produk-label">HAMPERS</span>
-            <strong>Hampers Hari Guru</strong>
-            <span class="produk-harga">Rp55.000</span>
-          </figcaption>
-        </figure>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <figure class="card produk-card h-100">
+            <img class="card-img-top" src="assets/images/hampers-hari-guru.jpg"
+              alt="Hampers Hari Guru berupa karakter guru berhijab dengan hiasan lampu LED">
+            <figcaption class="card-body">
+              <span class="produk-label">HAMPERS</span>
+              <strong>Hampers Hari Guru</strong>
+              <span class="produk-harga">Rp55.000</span>
+            </figcaption>
+          </figure>
+        </div>
 
-        <figure class="produk-card">
-          <img src="assets/images/hampers-scrapframe.jpg"
-            alt="Hampers Scrapframe sebagai hadiah dengan hiasan dan bingkai">
-          <figcaption>
-            <span class="produk-label">HAMPERS</span>
-            <strong>Hampers Scrapframe</strong>
-            <span class="produk-harga">Rp175.000</span>
-          </figcaption>
-        </figure>
+        <div class="col-md-6 col-lg-4">
+          <figure class="card produk-card h-100">
+            <img class="card-img-top" src="assets/images/hampers-scrapframe.jpg"
+              alt="Hampers Scrapframe sebagai hadiah dengan hiasan dan bingkai">
+            <figcaption class="card-body">
+              <span class="produk-label">HAMPERS</span>
+              <strong>Hampers Scrapframe</strong>
+              <span class="produk-harga">Rp175.000</span>
+            </figcaption>
+          </figure>
+        </div>
 
-        <figure class="produk-card">
-          <img src="assets/images/hampers-wisuda.jpg"
-            alt="Hampers Wisuda sebagai hadiah untuk perayaan kelulusan">
-          <figcaption>
-            <span class="produk-label">HAMPERS</span>
-            <strong>Hampers Wisuda</strong>
-            <span class="produk-harga">Rp185.000</span>
-          </figcaption>
-        </figure>
+        <div class="col-md-6 col-lg-4">
+          <figure class="card produk-card h-100">
+            <img class="card-img-top" src="assets/images/hampers-wisuda.jpg"
+              alt="Hampers Wisuda sebagai hadiah untuk perayaan kelulusan">
+            <figcaption class="card-body">
+              <span class="produk-label">HAMPERS</span>
+              <strong>Hampers Wisuda</strong>
+              <span class="produk-harga">Rp185.000</span>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <!-- Kategori Produk -->
+    <!-- Kategori Produk: container (main) > row > col-md-6 -->
     <section class="section kategori-section" aria-labelledby="kategori-title">
       <h2 id="kategori-title">Kategori Produk</h2>
 
-      <div class="kategori-list">
-        <div class="kategori-item">
-          <h3>Buket Hadiah</h3>
-          <p>Pilihan buket manis untuk wisuda, ulang tahun, dan hadiah spesial bagi orang tersayang.</p>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="kategori-item h-100">
+            <h3>Buket Hadiah</h3>
+            <p>Pilihan buket manis untuk wisuda, ulang tahun, dan hadiah spesial bagi orang tersayang.</p>
+          </div>
         </div>
 
-        <div class="kategori-item">
-          <h3>Buket Bunga</h3>
-          <p>Buket bunga cantik untuk mengungkapkan kasih sayang di berbagai momen istimewa.</p>
+        <div class="col-md-6">
+          <div class="kategori-item h-100">
+            <h3>Buket Bunga</h3>
+            <p>Buket bunga cantik untuk mengungkapkan kasih sayang di berbagai momen istimewa.</p>
+          </div>
         </div>
 
-        <div class="kategori-item">
-          <h3>Buket Custom</h3>
-          <p>Buket yang dapat disesuaikan dengan tema, warna, dan keinginanmu.</p>
+        <div class="col-md-6">
+          <div class="kategori-item h-100">
+            <h3>Buket Custom</h3>
+            <p>Buket yang dapat disesuaikan dengan tema, warna, dan keinginanmu.</p>
+          </div>
         </div>
 
-        <div class="kategori-item">
-          <h3>Hampers</h3>
-          <p>Pilihan paket hadiah cantik untuk wisuda, hari guru, dan perayaan spesial lainnya.</p>
+        <div class="col-md-6">
+          <div class="kategori-item h-100">
+            <h3>Hampers</h3>
+            <p>Pilihan paket hadiah cantik untuk wisuda, hari guru, dan perayaan spesial lainnya.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -115,17 +135,17 @@
         <p id="produk-unggulan">Produk unggulan akan muncul setelah data dimuat.</p>
       </div>
 
-      <!-- Filter Kategori -->
+      <!-- Filter Kategori: tombol memakai komponen Bootstrap .btn -->
       <div class="filter-bar" aria-label="Filter kategori produk">
-        <button type="button" class="filter-button is-active" data-filter="Semua">Semua</button>
-        <button type="button" class="filter-button" data-filter="Buket Hadiah">Buket Hadiah</button>
-        <button type="button" class="filter-button" data-filter="Buket Bunga">Buket Bunga</button>
-        <button type="button" class="filter-button" data-filter="Buket Custom">Buket Custom</button>
-        <button type="button" class="filter-button" data-filter="Hampers">Hampers</button>
+        <button type="button" class="btn filter-button is-active" data-filter="Semua">Semua</button>
+        <button type="button" class="btn filter-button" data-filter="Buket Hadiah">Buket Hadiah</button>
+        <button type="button" class="btn filter-button" data-filter="Buket Bunga">Buket Bunga</button>
+        <button type="button" class="btn filter-button" data-filter="Buket Custom">Buket Custom</button>
+        <button type="button" class="btn filter-button" data-filter="Hampers">Hampers</button>
       </div>
 
-      <!-- Tempat Kartu Produk Dinamis -->
-      <div id="produk-dinamis" class="js-product-grid" aria-live="polite"></div>
+      <!-- Tempat Kartu Produk Dinamis (diisi js/catalog-api.js; kolom dibuat oleh JavaScript) -->
+      <div id="produk-dinamis" class="js-product-grid row g-4" aria-live="polite"></div>
     </section>
 
     <!-- Tabel Harga Produk -->
@@ -146,17 +166,138 @@
           </thead>
 
           <tbody>
-            <tr><td>1</td><td>Buket Uang</td><td>Buket Hadiah</td><td>Rp75.000</td></tr>
-            <tr><td>2</td><td>Buket Boneka</td><td>Buket Hadiah</td><td>Rp85.000</td></tr>
-            <tr><td>3</td><td>Buket Bunga Artificial</td><td>Buket Bunga</td><td>Rp70.000</td></tr>
-            <tr><td>4</td><td>Buket Bunga Satin</td><td>Buket Bunga</td><td>Rp100.000</td></tr>
-            <tr><td>5</td><td>Buket Snack</td><td>Buket Hadiah</td><td>Rp60.000</td></tr>
-            <tr><td>6</td><td>Buket Custom</td><td>Buket Custom</td><td>Rp80.000</td></tr>
-            <tr><td>7</td><td>Hampers Hari Guru</td><td>Hampers</td><td>Rp55.000</td></tr>
-            <tr><td>8</td><td>Hampers Scrapframe</td><td>Hampers</td><td>Rp175.000</td></tr>
-            <tr><td>9</td><td>Hampers Wisuda</td><td>Hampers</td><td>Rp185.000</td></tr>
+            <tr>
+              <td>1</td>
+              <td>Buket Uang</td>
+              <td>Buket Hadiah</td>
+              <td>Rp75.000</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Buket Boneka</td>
+              <td>Buket Hadiah</td>
+              <td>Rp85.000</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Buket Bunga Artificial</td>
+              <td>Buket Bunga</td>
+              <td>Rp70.000</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Buket Bunga Satin</td>
+              <td>Buket Bunga</td>
+              <td>Rp100.000</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>Buket Snack</td>
+              <td>Buket Hadiah</td>
+              <td>Rp60.000</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>Buket Custom</td>
+              <td>Buket Custom</td>
+              <td>Rp80.000</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>Hampers Hari Guru</td>
+              <td>Hampers</td>
+              <td>Rp55.000</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>Hampers Scrapframe</td>
+              <td>Hampers</td>
+              <td>Rp175.000</td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td>Hampers Wisuda</td>
+              <td>Hampers</td>
+              <td>Rp185.000</td>
+            </tr>
           </tbody>
         </table>
+      </div>
+    </section>
+
+
+    <!-- FAQ Produk: Bootstrap accordion (data-bs-toggle) -->
+    <section aria-labelledby="faq-title">
+      <p class="about-label">PERTANYAAN UMUM</p>
+      <h2 id="faq-title">FAQ Produk</h2>
+
+      <div class="accordion" id="faqProduk">
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq-pesan"
+              aria-expanded="true" aria-controls="faq-pesan">
+              Bagaimana cara memesan produk?
+            </button>
+          </h3>
+          <div id="faq-pesan" class="accordion-collapse collapse show" data-bs-parent="#faqProduk">
+            <div class="accordion-body">
+              Pesanan dapat dikirim melalui <a href="kontak.html">halaman Kontak</a>.
+              Admin akan mengonfirmasi ketersediaan produk yang kamu pilih.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+              data-bs-target="#faq-custom" aria-expanded="false" aria-controls="faq-custom">
+              Apakah buket bisa disesuaikan dengan keinginan?
+            </button>
+          </h3>
+          <div id="faq-custom" class="accordion-collapse collapse" data-bs-parent="#faqProduk">
+            <div class="accordion-body">
+              Bisa. Buket Custom dapat disesuaikan dengan tema, warna, dan keinginanmu.
+              Sampaikan kebutuhanmu melalui halaman Kontak.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+              data-bs-target="#faq-stok" aria-expanded="false" aria-controls="faq-stok">
+              Bagaimana jika stok produk terbatas atau habis?
+            </button>
+          </h3>
+          <div id="faq-stok" class="accordion-collapse collapse" data-bs-parent="#faqProduk">
+            <div class="accordion-body">
+              Status stok ditampilkan pada kartu produk: Tersedia, Stok terbatas, atau Habis.
+              Jika stok habis, silakan hubungi admin untuk menanyakan kemungkinan pemesanan.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+              data-bs-target="#faq-layanan" aria-expanded="false" aria-controls="faq-layanan">
+              Kapan jam layanan dan di mana lokasinya?
+            </button>
+          </h3>
+          <div id="faq-layanan" class="accordion-collapse collapse" data-bs-parent="#faqProduk">
+            <div class="accordion-body">
+              Kami melayani setiap hari pukul 08.00 - 20.00 WIB di Gg. Totogan,
+              Desa Wiroditan, Kecamatan Bojong.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ajakan kontak: utility class Bootstrap (spacing, flex, border, shadow, warna) -->
+      <div
+        class="d-flex flex-wrap align-items-center justify-content-between gap-3 mt-4 p-4 rounded-4 border bg-white shadow-sm">
+        <p class="m-0">Belum menemukan jawabannya? Tanyakan langsung ke admin.</p>
+        <a class="btn btn-primary" href="kontak.html">Tanya admin</a>
       </div>
     </section>
 
@@ -167,6 +308,16 @@
     <p>&copy; 2026 nai_zell.id.</p>
   </footer>
 
+  <!-- Bootstrap JS bundle: SEBELUM module proyek -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"
+    defer></script>
+
+  <!-- JavaScript P13 (Fetch API + JSON + filter) -->
+  <script type="module" src="js/catalog-api.js"></script>
+
+  <!-- Menu hamburger dan fungsi umum -->
   <script src="js/script.js"></script>
 </body>
+
 </html>

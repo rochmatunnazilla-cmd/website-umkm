@@ -10,7 +10,7 @@ const produkGrid = document.querySelector("#produk-dinamis");
 const produkStatus = document.querySelector("#catalog-status");
 const produkRingkasan = document.querySelector("#produk-ringkasan");
 const produkUnggulan = document.querySelector("#produk-unggulan");
-const tombolFilter = document.querySelectorAll("[data-filter]");
+const tombolFilter = document.querySelectorAll("[data-filter]"); 
 
 // Data produk dari JSON
 let products = [];
